@@ -1,0 +1,73 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Inicio - Campeonato Futsal{% endblock %}
+
+{% block content %}
+<div class="text-center mb-12">
+    <h2 class="text-4xl font-bold text-gray-800 mb-4">Bienvenido al Sistema de Registro</h2>
+    <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        Sistema de gestión para el campeonato interpromocional de futsal de Ingeniería de Sistemas
+    </p>
+</div>
+
+<!-- Estadísticas -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+    <div class="bg-white rounded-lg shadow-md p-6 text-center">
+        <div class="text-3xl font-bold text-blue-600 mb-2">{{ max_teams }}</div>
+        <div class="text-gray-600">Equipos Máximo</div>
+    </div>
+    <div class="bg-white rounded-lg shadow-md p-6 text-center">
+        <div class="text-3xl font-bold text-green-600 mb-2">{{ max_players }}</div>
+        <div class="text-gray-600">Jugadores por Equipo</div>
+    </div>
+    <div class="bg-white rounded-lg shadow-md p-6 text-center">
+        <div class="text-3xl font-bold text-purple-600 mb-2">{{ registered_teams }}</div>
+        <div class="text-gray-600">Equipos Registrados</div>
+    </div>
+</div>
+
+<!-- Acciones -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <div class="flex items-center mb-4">
+            <i class="fas fa-user-plus text-2xl text-blue-600 mr-3"></i>
+            <h3 class="text-xl font-semibold">Registro de Equipos</h3>
+        </div>
+        <p class="text-gray-600 mb-4">
+            ¿Eres capitán de equipo? Registra tu equipo usando el código proporcionado por los organizadores.
+        </p>
+        <a href="/register/" class="block w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-3 px-4 rounded-lg transition font-semibold">
+            <i class="fas fa-user-plus mr-2"></i>Registrar Equipo
+        </a>
+        <p class="text-sm text-gray-500 mt-2">Necesitas un código de registro válido</p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <div class="flex items-center mb-4">
+            <i class="fas fa-info-circle text-2xl text-green-600 mr-3"></i>
+            <h3 class="text-xl font-semibold">Información del Campeonato</h3>
+        </div>
+        <ul class="text-gray-600 space-y-2">
+            <li><i class="fas fa-users mr-2"></i>{{ max_teams }} equipos máximo</li>
+            <li><i class="fas fa-user mr-2"></i>{{ max_players }} jugadores por equipo</li>
+            <li><i class="fas fa-venus-mars mr-2"></i>Categorías: Masculino, Femenino, Mixto</li>
+            <li><i class="fas fa-key mr-2"></i>Registro con código único</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Mensaje de estado -->
+<div class="max-w-2xl mx-auto mt-12">
+    <div class="{% if registration_open %}bg-green-50 border-green-200{% else %}bg-yellow-50 border-yellow-200{% endif %} border rounded-lg p-6 text-center">
+        <i class="fas {% if registration_open %}fa-check-circle text-green-600{% else %}fa-exclamation-triangle text-yellow-600{% endif %} text-2xl mb-3"></i>
+        <h4 class="font-semibold {% if registration_open %}text-green-800{% else %}text-yellow-800{% endif %} mb-2">Estado del Registro</h4>
+        <p class="{% if registration_open %}text-green-700{% else %}text-yellow-700{% endif %}">
+            {% if registration_open %}
+                <span class="font-semibold">✅ REGISTRO ABIERTO</span> - Puedes registrar tu equipo
+            {% else %}
+                <span class="font-semibold">❌ REGISTRO CERRADO</span> - El período de registro ha finalizado
+            {% endif %}
+        </p>
+    </div>
+</div>
+{% endblock %}

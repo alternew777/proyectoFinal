@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+
+{% load static %}
+
+{% block title %}Tabla de Posiciones - Campeonato Futsal{% endblock %}
+
+{% block content %}
+<div class="text-center mb-8">
+    <h2 class="text-3xl font-bold text-gray-800 mb-4">Tabla de Posiciones</h2>
+    <p class="text-gray-600">Próximamente: Ranking oficial de equipos</p>
+</div>
+
+<div class="bg-white rounded-lg shadow-md p-6">
+    <!-- Imagen responsiva -->
+    <img 
+        src="{% static 'core/images/tabla-posiciones.png' %}" 
+        alt="Tabla de Posiciones del Campeonato de Futsal"
+        class="w-full h-auto rounded-lg shadow-md"
+    >
+        
+        <!-- Espacio para tu imagen responsiva -->
+        <div class="bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg p-8">
+            <div class="bg-white rounded-lg shadow-md p-8 text-center">
+        <div class="max-w-2xl mx-auto">
+        <i class="fas fa-trophy text-6xl text-yellow-500 mb-4"></i>
+        <h3 class="text-2xl font-bold text-gray-800 mb-4">Tabla de Posiciones en Desarrollo</h3>
+            <p class="text-sm text-gray-400">
+                Seguimiento en tiempo real de las posiciones de los equipos durante el campeonato.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

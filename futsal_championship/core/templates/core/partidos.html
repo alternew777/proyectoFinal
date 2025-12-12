@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+
+{% load static %}
+
+{% block title %}Partidos Programados - Campeonato Futsal{% endblock %}
+
+{% block content %}
+<div class="text-center mb-8">
+    <h2 class="text-3xl font-bold text-gray-800 mb-4">Partidos Programados</h2>
+    <p class="text-gray-600">Calendario de encuentros del campeonato</p>
+</div>
+
+<div class="bg-white rounded-lg shadow-md p-6">
+    <!-- Imagen responsiva -->
+    <img 
+        src="{% static 'core/images/partidos.png' %}" 
+        alt="Tabla de Partidos del Campeonato de Futsal"
+        class="w-full h-auto rounded-lg shadow-md"
+    >
+        
+        <!-- Espacio para tu imagen responsiva -->
+        <div class="bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg p-8">
+            <div class="bg-white rounded-lg shadow-md p-8 text-center">
+        <div class="max-w-2xl mx-auto">
+        <i class="fas fa-calendar-alt text-6xl text-green-500 mb-4"></i>
+        <h3 class="text-2xl font-bold text-gray-800 mb-4">Calendario de Partidos</h3>
+            <p class="text-sm text-gray-400">
+                Encuentros programados con fechas, horarios y sedes para cada partido del campeonato.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Campeonato Futsal - Ingeniería de Sistemas{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    <!-- Header con Navegación -->
+    <header class="bg-blue-800 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <!-- Logo y Título -->
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4 space-y-4 md:space-y-0">
+                <div class="flex items-center space-x-3">
+                    <a href="/" class="flex items-center space-x-3">
+                        <i class="fas fa-futbol text-3xl"></i>
+                        <div>
+                            <h1 class="text-2xl font-bold">Campeonato de Futsal</h1>
+                            <p class="text-blue-200">Ingeniería de Sistemas</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Botones de Admin/Usuario -->
+                <div class="flex space-x-2 justify-center md:justify-start">
+                    {% if user.is_staff %}
+                    <a href="/management/dashboard/" class="bg-yellow-600 hover:bg-yellow-700 px-4 py-2 rounded-lg transition text-sm">
+                        <i class="fas fa-cog mr-1"></i>Panel Admin
+                    </a>
+                    {% endif %}
+                    <a href="/" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition text-sm">
+                        <i class="fas fa-home mr-1"></i>Inicio
+                    </a>
+                </div>
+            </div>
+
+            <!-- Menú de Navegación Principal -->
+            <nav class="flex flex-wrap justify-center gap-2">
+                <a href="/" class="nav-link {% if request.path == '/' %}nav-link-active{% endif %}">
+                    <i class="fas fa-home mr-2"></i>Inicio
+                </a>
+                <a href="/register/" class="nav-link {% if '/register' in request.path %}nav-link-active{% endif %}">
+                    <i class="fas fa-user-plus mr-2"></i>Registro
+                </a>
+                <a href="/tabla-posiciones/" class="nav-link {% if '/tabla-posiciones' in request.path %}nav-link-active{% endif %}">
+                    <i class="fas fa-trophy mr-2"></i>Tabla de Posiciones
+                </a>
+                <a href="/partidos/" class="nav-link {% if '/partidos' in request.path %}nav-link-active{% endif %}">
+                    <i class="fas fa-calendar-alt mr-2"></i>Partidos
+                </a>
+                <a href="/grupos/" class="nav-link {% if '/grupos' in request.path %}nav-link-active{% endif %}">
+                    <i class="fas fa-users mr-2"></i>Grupos
+                </a>
+                <a href="/informacion/" class="nav-link {% if '/informacion' in request.path %}nav-link-active{% endif %}">
+                    <i class="fas fa-info-circle mr-2"></i>Información
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mensajes de Django -->
+    {% if messages %}
+    <div class="container mx-auto px-4 mt-4">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} bg-{% if message.tags == 'success' %}green-500{% elif message.tags == 'error' %}red-500{% else %}blue-500{% endif %} text-white p-4 rounded-lg mb-2">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        {% block content %}
+        <!-- Aquí va el contenido específico de cada página -->
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-4 py-6 text-center">
+            <p>&copy; 2026 Campeonato de Futsal - Ingeniería de Sistemas</p>
+            <p class="text-gray-400 text-sm mt-2">Sistema desarrollado para la gestión del campeonato interpromocional</p>
+        </div>
+    </footer>
+
+    <style>
+        .nav-link {
+            @apply px-4 py-2 rounded-lg transition flex items-center text-sm font-medium;
+            @apply bg-blue-700 hover:bg-blue-600 text-white;
+        }
+        .nav-link-active {
+            @apply bg-white text-blue-800 font-semibold;
+        }
+        @media (max-width: 768px) {
+            .nav-link {
+                @apply px-3 py-1 text-xs;
+            }
+        }
+    </style>
+</body>
+</html>

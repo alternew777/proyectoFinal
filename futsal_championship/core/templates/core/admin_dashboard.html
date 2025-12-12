@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - Campeonato Futsal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-blue-800 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <a href="/" class="flex items-center space-x-3">
+                        <i class="fas fa-futbol text-3xl"></i>
+                        <div>
+                            <h1 class="text-2xl font-bold">Panel de Administración</h1>
+                            <p class="text-blue-200">Campeonato de Futsal</p>
+                        </div>
+                    </a>
+                </div>
+                <nav class="flex space-x-4">
+                    <a href="/" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-home mr-2"></i>Inicio Público
+                    </a>
+                    <a href="/admin/" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-cog mr-2"></i>Django Admin
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Estadísticas -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                <div class="text-3xl font-bold text-blue-600 mb-2">{{ total_teams }}</div>
+                <div class="text-gray-600">Total Equipos</div>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                <div class="text-3xl font-bold text-green-600 mb-2">{{ complete_teams }}</div>
+                <div class="text-gray-600">Equipos Completos</div>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                <div class="text-3xl font-bold text-yellow-600 mb-2">{{ incomplete_teams }}</div>
+                <div class="text-gray-600">Equipos Incompletos</div>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                <div class="text-3xl font-bold text-purple-600 mb-2">{{ available_codes }}</div>
+                <div class="text-gray-600">Códigos Disponibles</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Acciones Rápidas -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                    <i class="fas fa-bolt mr-2"></i>Acciones Rápidas
+                </h3>
+                
+                <div class="space-y-4">
+                    <a href="{% url 'generate_codes' %}" class="block w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-3 px-4 rounded-lg transition font-semibold">
+                        <i class="fas fa-key mr-2"></i>Generar Códigos de Registro
+                    </a>
+                    
+                    <a href="/admin/core/registrationcode/" class="block w-full bg-green-600 hover:bg-green-700 text-white text-center py-3 px-4 rounded-lg transition font-semibold">
+                        <i class="fas fa-list mr-2"></i>Gestionar Códigos
+                    </a>
+                    
+                    <a href="/admin/core/team/" class="block w-full bg-purple-600 hover:bg-purple-700 text-white text-center py-3 px-4 rounded-lg transition font-semibold">
+                        <i class="fas fa-users mr-2"></i>Gestionar Equipos
+                    </a>
+                </div>
+            </div>
+
+            <!-- Equipos Incompletos -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>Equipos Incompletos
+                </h3>
+                
+                {% if incomplete_teams > 0 %}
+                    <div class="space-y-3">
+                        {% for team in teams %}
+                            {% if not team.is_locked %}
+                                <div class="flex items-center justify-between p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                                    <div>
+                                        <div class="font-medium text-gray-800">{{ team.name }}</div>
+                                        <div class="text-sm text-gray-600">
+                                            {{ team.players.count }}/{{ config.max_players_per_team }} jugadores
+                                        </div>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <a href="{% url 'admin_team_management' team.id %}" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm transition">
+                                            Gestionar
+                                        </a>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4 text-gray-500">
+                        <i class="fas fa-check-circle text-2xl mb-2 text-green-500"></i>
+                        <p>No hay equipos incompletos</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Lista de todos los equipos -->
+        <div class="bg-white rounded-lg shadow-md p-6 mt-8">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                <i class="fas fa-list-ol mr-2"></i>Todos los Equipos Registrados
+            </h3>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-700">
+                    <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                        <tr>
+                            <th class="px-4 py-3">Equipo</th>
+                            <th class="px-4 py-3">Categoría</th>
+                            <th class="px-4 py-3">Jugadores</th>
+                            <th class="px-4 py-3">Estado</th>
+                            <th class="px-4 py-3">Fecha Registro</th>
+                            <th class="px-4 py-3">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for team in teams %}
+                            <tr class="bg-white border-b hover:bg-gray-50">
+                                <td class="px-4 py-3 font-medium text-gray-900">{{ team.name }}</td>
+                                <td class="px-4 py-3">{{ team.get_category_display }}</td>
+                                <td class="px-4 py-3">{{ team.players.count }}/{{ config.max_players_per_team }}</td>
+                                <td class="px-4 py-3">
+                                    {% if team.is_locked %}
+                                        <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-1 rounded">Completo</span>
+                                    {% else %}
+                                        <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">Incompleto</span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-4 py-3">{{ team.created_at|date:"d/m/Y" }}</td>
+                                <td class="px-4 py-3">
+                                    <a href="{% url 'admin_team_management' team.id %}" class="text-blue-600 hover:text-blue-800 mr-3">
+                                        <i class="fas fa-edit"></i> Gestionar
+                                    </a>
+                                    <a href="{% url 'team_detail' team.id %}" class="text-green-600 hover:text-green-800">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
